@@ -118,8 +118,11 @@ tuning runs).
    `https://adk.dev/plugins/` for stateful cross-turn rules (step gates, live-DB
    caps, idempotency).
 2. **`#1` Identity is immutable at creation:** Always set
-   `identity_type = "AGENT_IDENTITY"` and `agent_gateway_config` at creation
-   time; you cannot patch `identity_type` onto an existing engine.
+   `identity_type = "AGENT_IDENTITY"` at creation time (you cannot patch
+   `identity_type` onto an existing engine). Pair
+   `deployment_spec.agent_gateway_config` with `container_spec` (or
+   `source_code_spec` / `package_spec`), or omit `deployment_spec` until code
+   deploy to avoid `FAILED_PRECONDITION`.
 3. **`#12` Dedicated IAM roles required:** Custom service accounts on agent
    runtime, Cloud Run, GKE, or local tests require dedicated
    `roles/aiplatform.memoryUser`/`memoryEditor`/`memoryViewer` and

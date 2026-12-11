@@ -56,8 +56,12 @@ class RefundPolicyPlugin(BasePlugin):
 
 ## 2. Day-1 agent runtime Terraform (`#1` Identity & `#6` Gateway)
 
-Set `identity_type = "AGENT_IDENTITY"` and `agent_gateway_config` at creation
-time. For multi-project setups, see
+Set `identity_type = "AGENT_IDENTITY"` at creation time. Whenever
+`deployment_spec` (including `agent_gateway_config`) is declared, include
+`container_spec` (or `source_code_spec` / `package_spec`) inside `spec {}` —
+omitting a deployment source fails with `FAILED_PRECONDITION`. (Alternatively,
+omit `deployment_spec` for a Day-1 identity shell and attach
+`agent_gateway_config` when deploying code.) For multi-project setups, see
 `GoogleCloudPlatform/architecture-center-samples/tree/main/terraform-google-multi-tenant-agentic-ai`.
 
 ```hcl
@@ -69,6 +73,11 @@ resource "google_vertex_ai_reasoning_engine" "support_agent" {
 
   spec {
     identity_type = "AGENT_IDENTITY"
+
+    # Required whenever deployment_spec is set (or use source_code_spec / package_spec)
+    container_spec {
+      image_uri = "${var.region}-docker.pkg.dev/${var.project_id}/${var.repository}/${var.image}:${var.tag}"
+    }
 
     deployment_spec {
       agent_gateway_config {
