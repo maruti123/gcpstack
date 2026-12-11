@@ -115,6 +115,15 @@ gcloud network-services agent-gateways describe "$AGENT_GATEWAY_NAME" \
 Delegate raw gateway and skill-registry config generation to official skills in
 `https://github.com/google/skills/tree/main/skills/cloud`:
 
+- `agent-platform-architecture`: Multi-project Host/Hub/Spoke topologies,
+  VPC-SC, Agent Gateway, SWP, and UAP/SGP enterprise Gemini architecture
+  standards.
+- `google-cloud-waf-security`: Well-Architected Framework security and SAIF
+  design standards.
+- `google-cloud-solution-architecture`: End-to-end multi-product Google Cloud
+  solution blueprints.
+- `apigee-agent-gateway-governance`: Wiring Apigee as an `ext_proc` inspection
+  callout behind Agent Gateway.
 - `google-cloud-solution-multi-agent-security`: Replace legacy
   `roles/iap.egressor` in `iap-policy.json` with an IAM v3 UAP
   (`mcp_server.tool.name`), set `failOpen: false` in
