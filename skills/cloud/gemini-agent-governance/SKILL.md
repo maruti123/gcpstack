@@ -43,6 +43,10 @@ shipping hardcoded prototypes that fail CISO review.
 
 ## 4-Step Delivery Workflow
 
+Follow four steps across the delivery lifecycle: **design and scaffold for
+production on Day 1 (Steps 1–3); define negative DVTs during design and pass
+them in enforced modes before production release (Step 4 / Gate 2).**
+
 ### Step 1: Run the T1–T10 Workload Diagnostic
 
 Score T1–T10 against the user's target production workload (from their repo,
