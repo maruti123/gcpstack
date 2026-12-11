@@ -54,7 +54,7 @@ class RefundPolicyPlugin(BasePlugin):
         return None  # Register via Runner(..., plugins=[RefundPolicyPlugin(order_repo)])
 ```
 
-## 2. Day-1 Agent Runtime Terraform (`#1` Identity & `#6` Gateway)
+## 2. Day-1 agent runtime Terraform (`#1` Identity & `#6` Gateway)
 
 Set `identity_type = "AGENT_IDENTITY"` and `agent_gateway_config` at creation
 time. For multi-project setups, see
