@@ -5,19 +5,25 @@
 Controls span three layers on Govern in Gemini: **Prepare** (`#13`), **Control**
 (`#1`–`#4`, `#6`–`#12`), and **Assess** (`#5`, `#14`, `#15`).
 
-**Preview Scope (Dec 2026; Pre-GA Service Terms apply):**
+**GA & Preview Scope (Dec 2026; Pre-GA Service Terms apply to Preview features):**
+- *GA:* `#9` Core Semantic Governance Policies (SGP) reached GA on Dec 11, 2026
+  (only `#9` SGP Skill Governance and SGP Adversarial Benchmarking remain
+  Public Preview).
 - *Public Preview:* Cloud Run `#1` Agent Identity, GKE Agent Gateway
   (`us-central1`, `europe-west1`), Regional External/Internal ALB Agent Gateway
   (`us-central1`, `europe-west1`), `#6` Token Management, `#7` Cloud Run MCP
-  IAP, `#9` SGP, `#11` Skill Registry, `#15` Model Armor Spans.
+  IAP, `#9` SGP Skill Governance, `#9` SGP Adversarial Benchmarking, `#11` Skill
+  Registry, `#15` Model Armor Spans.
 - *Limited/Early Preview:* `#5` Agent Anomaly Detection, Cloud Run Agent
   Gateway, `#10` IAP Extension Bindings.
 
 **Cost Drivers:** `#1`, `#2`, `#4` registry storage, `#7`, and `#12` add no
 separate charge. `#6` Gateway, `#8` Model Armor (past 2M-token free tier), `#9`
-SGP, `#10` `ext_proc`, and `#14` secondary classifier bill per governed call and
-add latency. `#3`, `#4` skill scanning (from Jan 1, 2027), `#5`, `#8` SDP,
-`#11`, `#13`, and `#15` are tiered or usage-based, typically client-org owned.
+Core SGP (active engine usage billed as of Dec 11, 2026: `1 Agent Compute
+vCPU-h per 15,000 evaluations` plus evaluation-model Gemini tokens), `#10`
+`ext_proc`, and `#14` secondary classifier bill per governed call and add
+latency. `#3`, `#4` skill scanning (from Jan 1, 2027), `#5`, `#8` SDP, `#11`,
+`#13`, and `#15` are tiered or usage-based, typically client-org owned.
 
 | # | Control & Layer | Function & Risk Blocked | Owner |
 | --- | --- | --- | --- |

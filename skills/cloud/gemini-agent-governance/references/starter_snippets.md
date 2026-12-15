@@ -135,10 +135,11 @@ Delegate raw gateway and skill-registry config generation to official skills in
   callout behind Agent Gateway.
 - `google-cloud-solution-multi-agent-security`: Replace legacy
   `roles/iap.egressor` in `iap-policy.json` with an IAM v3 UAP
-  (`mcp_server.tool.name`), set `failOpen: false` in
-  `agw-authz-extension.yaml`, and skip the template `verify_egress_policies.py`
-  stub. Treat sample IPs (e.g., `10.0.1.50`) and sample filenames as
-  illustrative placeholders.
+  (`mcp_server.tool.name`) and switch `metadata.iapPolicyVersion` from `"V1"` to
+  `"V2"` in `agw-authz-extension.yaml` (keeping `"V1"` leaves Agent Gateway in
+  legacy shadow-resource mode so IAM v3 UAP rules silently fail to enforce).
+  Treat sample IPs (e.g., `10.0.1.50`) and sample filenames as illustrative
+  placeholders.
 - `google-agents-cli-onboarding` & `agent-platform-skill-registry`: Standard
   ADK and Skill Registry scaffolding.
 - **Known `github.com/google/skills` Variances:** Upstream skills occasionally
