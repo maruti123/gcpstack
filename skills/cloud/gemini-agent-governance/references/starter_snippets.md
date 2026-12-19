@@ -180,8 +180,10 @@ egressNetworkConfig:
 
 ```yaml
 # sgp-authz-ext.yaml (import via gcloud service-extensions authz-extensions import)
+# Trailing-dot trap: Cloud DNS records end in '.' (e.g., us-central1.sgp.internal.),
+# but AuthzExtension rejects trailing dots on service/authority — strip the final '.'.
 name: <SGP_EXT_NAME>
-service: <SGP_DNS_HOSTNAME>         # e.g., us-central1.sgp.internal
+service: <SGP_DNS_HOSTNAME>         # e.g., us-central1.sgp.internal (no trailing dot)
 authority: <SGP_DNS_HOSTNAME>
 timeout: 10s
 failOpen: false
@@ -256,7 +258,9 @@ Delegate raw gateway and skill-registry config generation to official skills in
 
 - `agent-platform-architecture`: Multi-project Host/Hub/Spoke topologies,
   VPC-SC, Agent Gateway, SWP, and UAP/SGP enterprise Gemini architecture
-  standards.
+  standards. Note: omit `:streamGenerateContent` from SGP `AuthzPolicy` CEL
+  rules (SGP inspects non-streaming REST only) and strip the trailing `.` from
+  Cloud DNS hostnames in `AuthzExtension`.
 - `google-cloud-waf-security`: Well-Architected Framework security and SAIF
   design standards.
 - `google-cloud-solution-architecture`: End-to-end multi-product Google Cloud
