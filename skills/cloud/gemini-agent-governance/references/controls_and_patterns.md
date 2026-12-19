@@ -57,8 +57,20 @@ latency. `#3`, `#4` skill scanning (from Jan 1, 2027), `#5`, `#8` SDP, `#11`,
 2. **Two Egress Phases:** Phase 1 (`REQUEST_AUTHZ`) always runs `#1`/`#4`/`#7` first at zero LLM cost. Phase 2 (`CONTENT_AUTHZ`, including `action: CUSTOM` `ext_proc`) has no fixed internal order — partition `#10`, `#8`, and `#9` via `httpRules.when`. Pair custom `ext_proc` FQDNs with VPC peering because external FQDNs skip server TLS validation.
 3. **Capacity, Telemetry, SWP & Streaming Limits:**
    - Max **5,000 Registry resources** and **4 Egress policies** per gateway.
-   - Agent runtimes in one project/region share one gateway pair; updates archive prior revisions.
+   - Agent runtimes in one project/region share one active gateway pair, and an
+     existing gateway's `agentConnectivityTemplate` is immutable after creation
+     (adding VPC/PSC connectivity later requires detaching all bound Agent
+     Runtimes and switching to a new egress gateway); updates archive prior
+     revisions.
    - `#6` disables SCC AETD on agent runtime — pair `#5` Agent Anomaly Detection (`ADK >= 2.1.0`) or `#10` ISVs.
    - `#6` Token Management and `#8` Model Armor cannot share one SWP resource; deploy on separate SWP resources.
-   - Route `#9` SGP over non-streaming REST (gRPC, `:streamGenerateContent`, `:streamRawPredict`, and `"stream": true` bypass SGP).
+   - `#9` SGP requires VPC/PSC + Private Cloud DNS + an `AgentConnectivityTemplate`
+     on the egress gateway (flag as a Gate 1 prerequisite). SGP engine
+     provisioning takes 2–3 min normally and up to ~20–25 min when the warmup
+     pool refills; `semantic-governance-policies create` fails with
+     `SEMANTIC_GOVERNANCE_POLICY_ENGINE_NOT_ENABLED_IN_REGION` until
+     `state == ACTIVE`. Route `#9` SGP over non-streaming REST (gRPC,
+     `:streamGenerateContent`, `:streamRawPredict`, and `"stream": true` bypass
+     SGP) and exclude `application/grpc` in the `AuthzPolicy` CEL `when` clause
+     so gRPC startup calls are not intercepted.
 4. **Enforcement Modes:** Use `ENFORCED` and `INSPECT_AND_BLOCK` for regulated data and release sign-off. Pair live auth tokens (`#2`, `#12`) with isolated non-prod backends (T5). Restrict `DRY_RUN`, `INSPECT_ONLY` (forwards raw PII), and `validateOnly: true` to synthetic tuning runs.
