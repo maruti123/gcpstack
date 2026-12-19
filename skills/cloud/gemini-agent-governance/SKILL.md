@@ -38,8 +38,10 @@ shipping hardcoded prototypes that fail CISO review.
 - [Control Validation Matrix (DVT-01 to DVT-15)](references/dvt_matrix.md):
   Negative test probes, unprotected gaps, and enforced pass criteria.
 - [Day-1 Starter Snippets & Caveats](references/starter_snippets.md):
-  Partner-authored ADK `BasePlugin`, Day-1 Terraform, IAM v3 UAP CEL rules, CLI
-  commands, and known `github.com/google/skills` variances.
+  Partner-authored ADK `BasePlugin` (step gates, caps, idempotency, tenant
+  binding, and recorded human approval), Day-1 Terraform, IAM v3 UAP CEL rules,
+  `#9` SGP deployment & anti-bypass verification, CLI commands, and known
+  `github.com/google/skills` variances.
 
 ## 4-Step Delivery Workflow
 
@@ -134,3 +136,13 @@ tuning runs).
 5. **No execution during design:** Generate plans, Sign-Off Sheets, Terraform,
    plugin code, and DVT scripts without mutating live GCP projects unless the
    user explicitly runs them.
+6. **`#9` SGP Day-1 VPC connectivity & non-streaming REST:** Only one active
+   egress Agent Gateway can bind to Agent Runtimes per project/region, and its
+   `agentConnectivityTemplate` is immutable after creation — when `#9` SGP (or
+   VPC-SC) is Required, provision the Day-1 egress gateway **with** VPC/PSC +
+   DNS peering from the start so you do not have to detach every Agent Runtime
+   and recreate the gateway later. Exclude gRPC in the SGP `AuthzPolicy` CEL
+   `when` clause (otherwise gRPC calls fail at startup), keep ADK model calls on
+   non-streaming REST (`StreamingMode.NONE`, ADK's default), and verify
+   `logs/semantic-governance-policy` verdict entries exist during DVT-09 (a
+   refusal with zero SGP log entries is a bypass, not a pass).
