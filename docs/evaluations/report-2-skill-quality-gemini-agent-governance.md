@@ -8,7 +8,7 @@ evidence bundle and are available on request.
 # Report 2: Quality of the `gemini-agent-governance` Skill
 
 **Subject:** `maruti123/gcpstack/skills/cloud/gemini-agent-governance` v1.0.0 (`SKILL.md` + `controls_and_patterns.md`, `dvt_matrix.md`, `starter_snippets.md`)
-**Test case:** `google/adk-recipes/contrib/python/retail-product-search`, deployed and remediated in `PROJECT_ID` (see Report 1 (agent posture))
+**Test case:** `google/adk-recipes/contrib/python/retail-product-search`, deployed and remediated in `PROJECT_ID` (see [Report 1 (agent posture)](report-1-agent-posture-retail-product-search.md))
 **Question answered:** If a partner engineer follows this skill on a real Pattern 1 agent, does it lead them to the right controls, the right tests, and a working deployment, without inventing anything?
 
 ## 1. Method and caveats
